@@ -97,6 +97,27 @@ body:has(.piece-dialog[open]) { overflow: hidden; }
   .piece-dialog .track-head { grid-template-columns: minmax(115px, 23%) minmax(0, 1fr); }
 }
 </style>
+<style>
+.track, .piece-dialog {
+  color-scheme: dark;
+  color: #f7ecda;
+  background: #271a14;
+  border-color: #9b734d;
+  text-shadow: 0 1px 2px rgb(0 0 0 / 35%);
+}
+.track { box-shadow: 0 6px 20px rgb(0 0 0 / 28%); }
+.portrait { background: #39291e; border-color: #806044; }
+.track h3, .piece-dialog #dialog-title { color: #fff3df; }
+.track h3 span, .piece-dialog #dialog-title span { color: #efbd7c; }
+.track .meta, .piece-dialog .meta { color: #e8c69e; }
+.track .translation, .piece-dialog .translation { color: #e3cdb4; border-color: #78573d; }
+.track .performers, .piece-dialog .performers { color: #fff1dc; }
+.track-button { color: #f2c487; border-color: #bb8b58; }
+.close-dialog { color: #fff1dc; border-color: #987353; }
+.track-button:hover, .close-dialog:hover { background: #503725; }
+.track-button:focus-visible, .close-dialog:focus-visible { outline-color: #f2c487; }
+.dialog-note { border-color: #78573d; }
+</style>
 </head>
 <body>
 <div class="backdrop" aria-hidden="true"><div class="art"></div><div class="shade"></div></div>
