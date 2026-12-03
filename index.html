@@ -81,13 +81,26 @@ body { text-shadow: 0 1px 2px rgb(0 0 0 / 24%); }
 .track-button, .close-dialog { cursor: pointer; font: inherit; text-shadow: inherit; background: transparent; }
 .track-button { width: 100%; min-height: 42px; border-radius: 99px; border: 1px solid #c59279; color: #864326; font-size: .84rem; }
 .track-button span { margin-inline-start: .45em; }
-.track-button:hover, .close-dialog:hover { background: #f0e5d8; }
+.track-button:hover { background: #f0e5d8; }
 .track-button:focus-visible, .close-dialog:focus-visible { outline: 2px solid #864326; outline-offset: 3px; }
 .piece-dialog { padding: 0; border-radius: 20px; width: min(810px, calc(100% - 24px)); max-height: min(86svh, 850px); overscroll-behavior: contain; }
 .piece-dialog::backdrop { background: rgb(17 13 10 / 77%); }
 body:has(.piece-dialog[open]) { overflow: hidden; }
 .dialog-inner { padding: clamp(16px, 4vw, 44px); }
-.close-dialog { margin-bottom: 12px; width: 42px; height: 42px; border: 1px solid #ded0c2; border-radius: 50%; color: #29241f; }
+.dialog-close-row { position: relative; height: 29px; }
+.close-dialog {
+  position: absolute;
+  top: -15px;
+  left: -12px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  font: normal 17px/1 Arial, sans-serif;
+}
+.close-dialog:focus-visible { outline-offset: -4px; }
 .piece-dialog #dialog-title { font-size: clamp(1.9rem, 6vw, 3.7rem); }
 .dialog-note { border-top: 1px solid #ded0c2; margin-top: 20px; padding-top: 13px; }
 .dialog-note h3 { font-size: 1rem; margin: 0 0 7px; }
@@ -113,8 +126,8 @@ body:has(.piece-dialog[open]) { overflow: hidden; }
 .track .translation, .piece-dialog .translation { color: #e3cdb4; border-color: #78573d; }
 .track .performers, .piece-dialog .performers { color: #fff1dc; }
 .track-button { color: #f2c487; border-color: #bb8b58; }
-.close-dialog { color: #fff1dc; border-color: #987353; }
-.track-button:hover, .close-dialog:hover { background: #503725; }
+.close-dialog { color: #fff1dc; }
+.track-button:hover { background: #503725; }
 .track-button:focus-visible, .close-dialog:focus-visible { outline-color: #f2c487; }
 .dialog-note { border-color: #78573d; }
 </style>
@@ -399,7 +412,7 @@ if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: re
 </div>
 <dialog class="piece-dialog" aria-labelledby="dialog-title">
   <div class="dialog-inner">
-    <form method="dialog"><button class="close-dialog" aria-label="بستن" autofocus>×</button></form>
+    <form method="dialog" class="dialog-close-row"><button class="close-dialog" aria-label="بستن" autofocus>×</button></form>
     <div class="dialog-piece"></div>
     <div class="dialog-farsi" dir="rtl"></div>
     <section class="dialog-note" dir="rtl">
