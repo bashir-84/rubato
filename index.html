@@ -135,6 +135,13 @@ body:has(.piece-dialog[open]) { overflow: hidden; }
   .track .track-copy .performers { grid-row: 4; }
 }
 </style>
+<style>
+@media (max-width: 699px) {
+  .piece-dialog .track-head {
+    grid-template-columns: minmax(0, 40%) minmax(0, 1fr);
+  }
+}
+</style>
 </head>
 <body>
 <div class="backdrop" aria-hidden="true"><div class="art"></div><div class="shade"></div></div>
@@ -145,7 +152,7 @@ body:has(.piece-dialog[open]) { overflow: hidden; }
 <h2 class="english" lang="en" dir="ltr">The Night</h2>
 <p class="tagline">زمان، گاهی در میان نت‌ها از حرکت بازمی‌ایستد…</p>
 <p class="intro-copy">روباتو یعنی آزادیِ سنجیده در سرعت اجرا. نوازنده می‌تواند کمی مکث کند یا به جمله شتاب بدهد تا بیان موسیقی تغییر کند.</p>
-<nav><a href="#programme"><bdi lang="en">Programme</bdi> / برنامهٔ اجرا</a><a href="#top" lang="en">Rubato</a></nav>
+
 </section>
 <section class="programme" id="programme" aria-labelledby="programme-title">
 <header><h2 class="english" id="programme-title" lang="en">Concert Programme</h2><p class="sub" dir="rtl">برنامهٔ اجرا به ترتیب</p></header>
