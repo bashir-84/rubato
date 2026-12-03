@@ -177,6 +177,21 @@ body:has(.piece-dialog[open]) { overflow: hidden; }
 .scroll-chevrons i:nth-child(3) { animation-delay:.36s; }
 @keyframes chevron-pulse { 0%, 75%, 100% { opacity:.15; } 35% { opacity:1; } }
 @media (prefers-reduced-motion:reduce) { .scroll-chevrons i { animation:none; opacity:1; } }
+</style><style>
+.track {
+  background: linear-gradient(110deg, rgba(39,26,20,1) 0%, rgba(39,26,20,.9) 50%, rgba(39,26,20,1) 100%);
+}
+.track .track-copy h3 span {
+  position: absolute;
+  top: clamp(14px, 3.5vw, 23px);
+  right: clamp(14px, 3.5vw, 23px);
+  margin: 0;
+}
+.track .track-copy { position: static; }
+.track .track-copy h3 { padding-top: 20px; }
+@media (max-width: 699px) {
+  .track .track-copy h3 { align-self: start; padding-top: 27px; }
+}
 </style></head>
 <body>
 <div class="backdrop" aria-hidden="true"><div class="art"></div><div class="shade"></div></div>
