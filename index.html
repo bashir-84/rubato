@@ -192,6 +192,12 @@ body:has(.piece-dialog[open]) { overflow: hidden; }
 @media (max-width: 699px) {
   .track .track-copy h3 { align-self: start; padding-top: 27px; }
 }
+</style><style>
+@media (max-width: 699px) {
+  html, body { overscroll-behavior-y: none; }
+  .backdrop { position: fixed; top: 0; bottom: auto; height: 100lvh; }
+  .backdrop .art { width: max(100%, 70.6655lvh); }
+}
 </style></head>
 <body>
 <div class="backdrop" aria-hidden="true"><div class="art"></div><div class="shade"></div></div>
