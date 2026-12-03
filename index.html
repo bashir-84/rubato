@@ -118,6 +118,23 @@ body:has(.piece-dialog[open]) { overflow: hidden; }
 .track-button:focus-visible, .close-dialog:focus-visible { outline-color: #f2c487; }
 .dialog-note { border-color: #78573d; }
 </style>
+<style>
+.track, .portrait { border: 0; }
+@media (max-width: 699px) {
+  .track .track-head {
+    grid-template-columns: minmax(100px, 38%) minmax(0, 1fr);
+    gap: 12px;
+  }
+  .track .track-copy { display: contents; }
+  .track .portrait { grid-column: 1; grid-row: 1 / 3; }
+  .track .track-copy h3 { grid-column: 2; grid-row: 1; align-self: end; }
+  .track .track-copy .meta { grid-column: 2; grid-row: 2; align-self: start; margin: 0; }
+  .track .track-copy .translation,
+  .track .track-copy .performers { grid-column: 1 / -1; margin: 0; }
+  .track .track-copy .translation { grid-row: 3; }
+  .track .track-copy .performers { grid-row: 4; }
+}
+</style>
 </head>
 <body>
 <div class="backdrop" aria-hidden="true"><div class="art"></div><div class="shade"></div></div>
