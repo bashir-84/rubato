@@ -222,7 +222,18 @@ footer {
   text-align: center;
 }
 footer p { margin: 0; font-size: .75rem; line-height: 1.4; }
-</style></head>
+</style><style>
+.typewriter-stack { display: grid; }
+.typewriter-original, .typewriter-preview { grid-area: 1 / 1; min-width: 0; }
+.typewriter-original { opacity: 0; }
+.track.awaiting-reveal { opacity: 0; }
+.track.awaiting-reveal:focus-within { opacity: 1; }
+@media (prefers-reduced-motion: reduce), print {
+  .typewriter-original, .track.awaiting-reveal { opacity: 1 !important; }
+  .typewriter-preview { display: none; }
+}
+</style>
+</head>
 <body>
 <div class="backdrop" aria-hidden="true"><div class="art"></div><div class="shade"></div></div>
 <div id="top">
@@ -392,6 +403,106 @@ footer p { margin: 0; font-size: .75rem; line-height: 1.4; }
   </div>
 </dialog>
 <script>
+const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
+let lastScrollY = scrollY;
+let lastScrollTime = 0;
+let scrollSpeed = 0;
+addEventListener('scroll', () => {
+  const now = performance.now();
+  scrollSpeed = Math.abs(scrollY - lastScrollY) / Math.max(16, now - lastScrollTime);
+  lastScrollY = scrollY;
+  lastScrollTime = now;
+}, { passive: true });
+
+function currentScrollSpeed() {
+  return performance.now() - lastScrollTime < 180 ? scrollSpeed : 0;
+}
+
+const segmenter = typeof Intl.Segmenter === 'function'
+  ? new Intl.Segmenter('fa', { granularity: 'grapheme' }) : null;
+
+function addTypewriter(element) {
+  const original = document.createElement('span');
+  original.className = 'typewriter-original';
+  original.append(...element.childNodes);
+
+  const preview = original.cloneNode(true);
+  preview.className = 'typewriter-preview';
+  preview.setAttribute('aria-hidden', 'true');
+  const walker = document.createTreeWalker(preview, NodeFilter.SHOW_TEXT);
+  const runs = [];
+  let size = 0;
+  while (walker.nextNode()) {
+    const node = walker.currentNode;
+    const value = node.data;
+    const characters = segmenter
+      ? Array.from(segmenter.segment(value), part => part.segment) : Array.from(value);
+    runs.push({ node, characters, offset: size });
+    size += characters.length;
+    node.data = '';
+  }
+  element.classList.add('typewriter-stack');
+  element.append(original, preview);
+
+  return (duration, scrollDriven = false) => {
+    let elapsed = 0;
+    let previous;
+    let shown = 0;
+    const draw = now => {
+      if (!element.isConnected) return;
+      const speed = scrollDriven ? 1 + Math.min(3, currentScrollSpeed()) : 1;
+      elapsed += previous === undefined ? 0 : (now - previous) * speed;
+      previous = now;
+      const count = Math.min(size, Math.floor(size * elapsed / duration));
+      if (count === size || motionPreference.matches || element.closest('dialog:not([open])')) {
+        element.replaceChildren(...original.childNodes);
+        element.classList.remove('typewriter-stack');
+        return;
+      }
+      if (count !== shown) {
+        for (const { node, characters, offset } of runs) {
+          node.data = characters.slice(0, Math.max(0, count - offset)).join('');
+        }
+        shown = count;
+      }
+      requestAnimationFrame(draw);
+    };
+    requestAnimationFrame(draw);
+  };
+}
+
+if (!motionPreference.matches && 'IntersectionObserver' in window) {
+  const textObserver = new IntersectionObserver(entries => {
+    for (const { target, isIntersecting } of entries) {
+      if (!isIntersecting) continue;
+      textObserver.unobserve(target);
+      addTypewriter(target)(target.matches('.intro-copy') ? 2400 : 1050, true);
+    }
+  }, { threshold: 0.18 });
+  document.querySelectorAll('.intro h2, .intro .tagline, .intro-copy, .programme > header h2, .programme > header .sub, footer p')
+    .forEach(element => textObserver.observe(element));
+
+  const cardObserver = new IntersectionObserver(entries => {
+    const entering = entries.filter(entry => entry.isIntersecting)
+      .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+    const speed = Math.min(currentScrollSpeed(), 3);
+    entering.forEach(({ target }, index) => {
+      cardObserver.unobserve(target);
+      target.classList.remove('awaiting-reveal');
+      if (motionPreference.matches || target.matches(':focus-within')) return;
+      target.animate(
+        [{ opacity: 0, transform: 'translateY(12px)' }, { opacity: 1, transform: 'translateY(0)' }],
+        { duration: 450 - 75 * speed, delay: index * (95 - 22 * speed),
+          easing: 'ease-out', fill: 'backwards' }
+      );
+    });
+  }, { threshold: 0.03 });
+  document.querySelectorAll('.track').forEach(card => {
+    card.classList.add('awaiting-reveal');
+    cardObserver.observe(card);
+  });
+}
+
 const dialog = document.querySelector('.piece-dialog');
 document.querySelector('.programme').addEventListener('click', event => {
   const track = event.target.closest('.track');
@@ -408,6 +519,8 @@ document.querySelector('.programme').addEventListener('click', event => {
   );
   dialog.showModal();
   dialog.scrollTop = 0;
+  const note = dialog.querySelector('.dialog-note-body .note');
+  if (note && !motionPreference.matches) addTypewriter(note)(4000);
 });
 dialog.addEventListener('click', event => {
   if (event.target === dialog) dialog.close();
