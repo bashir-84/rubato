@@ -142,6 +142,28 @@ body:has(.piece-dialog[open]) { overflow: hidden; }
   }
 }
 </style>
+<style>
+.track { position: relative; cursor: pointer; }
+.track-action { position: static; }
+.track-button {
+  width: auto;
+  min-height: 0;
+  padding: 2px 0;
+  border: 0;
+  background: transparent;
+  color: #b6aea8;
+  opacity: .7;
+  font-weight: 400;
+  box-shadow: none;
+}
+.track-button::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.track-button:hover { background: transparent; opacity: .9; }
+.track:has(.track-button:focus-visible) { outline: 2px solid #edbd79; outline-offset: 3px; }
+</style>
 </head>
 <body>
 <div class="backdrop" aria-hidden="true"><div class="art"></div><div class="shade"></div></div>
@@ -313,9 +335,8 @@ body:has(.piece-dialog[open]) { overflow: hidden; }
 <script>
 const dialog = document.querySelector('.piece-dialog');
 document.querySelector('.programme').addEventListener('click', event => {
-  const button = event.target.closest('.track-button');
-  if (!button) return;
-  const track = button.closest('.track');
+  const track = event.target.closest('.track');
+  if (!track) return;
   const head = track.querySelector('.track-head').cloneNode(true);
   head.querySelector('h3').id = 'dialog-title';
   dialog.querySelector('.dialog-piece').replaceChildren(head);
