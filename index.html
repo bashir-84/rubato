@@ -194,7 +194,22 @@ body:has(.piece-dialog[open]) { overflow: hidden; }
 }
 </style><style>
 html, body { overscroll-behavior-y: none; }
-</style></head>
+</style><style>
+body > .piece-dialog { border: 0; }
+.dialog-farsi {
+  margin-top: 16px;
+  padding-top: 10px;
+  border-top: 1px solid #78573d;
+  overflow-wrap: anywhere;
+}
+.piece-dialog .dialog-farsi .translation { border: 0; padding: 0; margin-top: 0; }
+@media (max-width: 699px) {
+  .piece-dialog .track-head {
+    grid-template-columns: minmax(0, 44%) minmax(0, 1fr);
+  }
+}
+</style>
+</head>
 <body>
 <div class="backdrop" aria-hidden="true"><div class="art"></div><div class="shade"></div></div>
 <div id="top">
@@ -349,13 +364,14 @@ html, body { overscroll-behavior-y: none; }
 </template>
 </article>
 </section>
-<footer><p class="english" lang="en">Rubato · The Night</p><a href="#programme"><bdi lang="en">Back to the Programme</bdi> · بازگشت به برنامهٔ اجرا</a></footer>
+<footer><p class="english" lang="en">Rubato · The Night</p></footer>
 </main>
 </div>
 <dialog class="piece-dialog" aria-labelledby="dialog-title">
   <div class="dialog-inner">
     <form method="dialog"><button class="close-dialog" aria-label="بستن" autofocus>×</button></form>
     <div class="dialog-piece"></div>
+    <div class="dialog-farsi" dir="rtl"></div>
     <section class="dialog-note" dir="rtl">
       <h3>دربارهٔ قطعه</h3>
       <div class="dialog-note-body"></div>
@@ -369,6 +385,10 @@ document.querySelector('.programme').addEventListener('click', event => {
   if (!track) return;
   const head = track.querySelector('.track-head').cloneNode(true);
   head.querySelector('h3').id = 'dialog-title';
+  dialog.querySelector('.dialog-farsi').replaceChildren(
+    head.querySelector('.translation'),
+    head.querySelector('.performers')
+  );
   dialog.querySelector('.dialog-piece').replaceChildren(head);
   dialog.querySelector('.dialog-note-body').replaceChildren(
     track.querySelector('.track-note').content.cloneNode(true)
