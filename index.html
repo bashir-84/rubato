@@ -511,7 +511,7 @@ function updateCardVisibility() {
   const viewportTop = window.visualViewport?.offsetTop ?? 0;
   const viewportHeight = window.visualViewport?.height ?? innerHeight;
   const viewportBottom = viewportTop + viewportHeight;
-  const fadeDistance = Math.min(80, viewportHeight * 0.14);
+  const fadeDistance = Math.min(144, viewportHeight * 0.22);
   const values = programmeCards.map(card => {
     if (motionPreference.matches) return 1;
     const rect = card.getBoundingClientRect();
