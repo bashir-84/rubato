@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>آزمایش اتصال روباتو</title>
+<style>
+*{box-sizing:border-box}body{font-family:Tahoma,Arial,sans-serif;background:#100b09;color:#f7ecda;line-height:1.9;margin:0;padding:24px}main{max-width:560px;margin:32px auto}h1{font-size:22px;color:#edbd79}section{background:#211612;border:1px solid #624634;border-radius:14px;padding:20px;margin:16px 0}button,a{font:inherit;color:#100b09;background:#edbd79;border:0;border-radius:9px;padding:10px 14px;display:inline-block;margin:4px 0;text-decoration:none;cursor:pointer}button:disabled{opacity:.5}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;direction:ltr;text-align:left;background:#160f0c;padding:12px;border-radius:8px}.ok{color:#a0e7b5}
+</style>
+</head>
+<body><main>
+<h1>آزمایش اتصال روباتو</h1>
+<section><strong class="ok">✓ صفحه آزمایشی با موفقیت باز شد.</strong><p>این صفحه کوچک است و هیچ فونت، تصویر یا سرویس خارجی ندارد.</p></section>
+<section><p>برای بررسی دانلود فایل اصلی روباتو، بدون تغییر سایت، دکمه زیر را بزنید.</p><button id="check">آزمایش فایل اصلی</button><pre id="result" aria-live="polite">Ready</pre></section>
+<a href="./">باز کردن روباتو</a>
+<a href="./index.html">باز کردن مستقیم index.html</a>
+<script>
+const button=document.getElementById('check'), result=document.getElementById('result');
+button.addEventListener('click',async()=>{
+ button.disabled=true;result.textContent='Connecting…';
+ const c=new AbortController(), start=performance.now(), timer=setTimeout(()=>c.abort(),20000);
+ try{
+  const url=new URL('./index.html',location.href);url.searchParams.set('connection-test',String(Date.now()));
+  const response=await fetch(url,{signal:c.signal,cache:'no-store'});
+  const headersAt=performance.now();
+  const data=await response.arrayBuffer();
+  result.textContent='HTTP '+response.status+'\nResponse: '+Math.round(headersAt-start)+' ms\nDownload: '+Math.round(performance.now()-start)+' ms\nSize: '+Math.round(data.byteLength/1024)+' KB';
+ }catch(e){result.textContent=e.name==='AbortError'?'Timeout (20 seconds)':('Connection failed: '+e.message)}
+ finally{clearTimeout(timer);button.disabled=false}
+});
+</script></main></body></html>
