@@ -246,11 +246,66 @@ footer p { margin: 0; font-size: .75rem; line-height: 1.4; }
   .typewriter-preview { display: none; }
 }
 </style>
+<style>
+/* Entry coordination card on the opening poster. */
+.entry-card {
+  position: absolute;
+  z-index: 3;
+  left: 50%;
+  bottom: max(62px, calc(48px + env(safe-area-inset-bottom, 0px)));
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  width: min(260px, calc(100% - 32px));
+  padding: 11px 22px 12px;
+  border: 1px solid #d5ab70;
+  border-radius: 999px;
+  background: #1c120de8;
+  color: #fff3df;
+  box-shadow: 0 7px 22px #0008;
+  text-align: center;
+}
+.entry-title { margin: 0; font-size: 1rem; line-height: 1.4; font-weight: 700; }
+.entry-telegram {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 6px 16px;
+  border-radius: 999px;
+  background: #edbd79;
+  color: #24170e;
+  font-size: .79rem;
+  font-weight: 700;
+  line-height: 1.35;
+  text-decoration: none;
+  text-shadow: none;
+  transition: background .2s ease;
+}
+.entry-telegram svg { width: 20px; height: 20px; flex: 0 0 20px; fill: currentColor; }
+.entry-telegram:hover { background: #ffe0aa; }
+.hero .scroll-hint { bottom: max(6px, env(safe-area-inset-bottom, 0px)); padding: 4px 18px; }
+@media (max-height: 600px) {
+  .entry-card { gap: 4px; padding: 6px 18px; bottom: 56px; }
+  .entry-title { font-size: .9rem; }
+}
+@media (prefers-reduced-motion: reduce) { .entry-telegram { transition: none; } }
+</style>
 </head>
 <body>
 <div class="backdrop" aria-hidden="true"><div class="art"></div><div class="shade"></div></div>
 <div id="top">
-<header class="hero"><h1 class="art" aria-label="Rubato"><span class="logo-fallback" aria-hidden="true">Rubato</span><img class="logo" src="./assets/rubato-fastload/logo.png" alt="" width="876" height="586" decoding="async" fetchpriority="high" onload="this.previousElementSibling.hidden=true" onerror="this.hidden=true"></h1><a class="scroll-hint" href="#intro" aria-label="رفتن به ادامهٔ صفحه"><span class="scroll-chevrons" aria-hidden="true"><i></i><i></i><i></i></span></a></header>
+<header class="hero"><h1 class="art" aria-label="Rubato"><span class="logo-fallback" aria-hidden="true">Rubato</span><img class="logo" src="./assets/rubato-fastload/logo.png" alt="" width="876" height="586" decoding="async" fetchpriority="high" onload="this.previousElementSibling.hidden=true" onerror="this.hidden=true"></h1><aside class="entry-card" dir="rtl" aria-labelledby="entry-title">
+<h2 class="entry-title" id="entry-title">هماهنگی ورود</h2>
+<a class="entry-telegram" href="https://t.me/EventPassTicketBot" target="_blank" rel="noopener noreferrer">
+<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21.8 3.9 18.5 20c-.25 1.13-.9 1.41-1.83.87l-5.01-3.69-2.42 2.33c-.27.27-.49.49-1 .49l.36-5.1 9.29-8.39c.4-.36-.09-.56-.62-.2L5.79 13.55.84 12.02c-1.08-.34-1.1-1.08.23-1.6l19.36-7.46c.89-.33 1.67.2 1.37.94Z"/></svg>
+<span>از طریق بات تلگرام</span>
+</a>
+</aside>
+<a class="scroll-hint" href="#intro" aria-label="رفتن به ادامهٔ صفحه"><span class="scroll-chevrons" aria-hidden="true"><i></i><i></i><i></i></span></a></header>
 <main class="content">
 <section class="intro" id="intro" dir="rtl">
 <h2 class="english" lang="en" dir="ltr" data-scroll-type>Rubato</h2>
